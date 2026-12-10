@@ -1,0 +1,12 @@
+flowchart TB
+  I1["Injected: duplicated batch,<br/>renamed key, late events"]:::inj -.-> v0
+  v0["v0 · source<br/>page-view events, ~2000 per 5 min<br/><i>check: count</i>"]
+  v1["v1 · ρ parse by schema<br/>missing key → empty value<br/><i>checks: count, empty price, mean price, lateness</i>"]
+  v2["v2 · σ bot filter<br/>drops ~5% bot events<br/><i>same checks</i>"]
+  P[("product reference<br/>500 products")]
+  I2["Injected: duplicate keys<br/>(join fan-out)"]:::inj -.-> P
+  v3["v3 · ⋈ join on product_id<br/><i>same checks</i>"]
+  v4["v4 · ω+γ 5-min event-time window → mart<br/>late records (> end + 60 s) dropped<br/><i>checks: count, revenue, mean price</i>"]
+  v0 --> v1 --> v2 --> v3 --> v4
+  P --> v3
+  classDef inj stroke-dasharray: 4 3

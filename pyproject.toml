@@ -1,0 +1,15 @@
+[project]
+name = "data-pipeline-simulation"
+version = "0.1.0"
+description = "Simulation of data quality deviation propagation and source localization in a data processing pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Sergei Irin", email = "isg002@campus.mephi.ru" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+]
+
+[tool.uv]
+package = false
